@@ -31,7 +31,7 @@ export interface OutputDto {
   workoutDays: Array<{
     id: string;
     name: string;
-    workoutPlanID: string;
+    workoutPlanID?: string;
     isRest: boolean;
     estimatedDurationInSeconds: number;
     coverImageUrl?: string;
@@ -74,6 +74,7 @@ export class CreateWorkoutPlan {
 
       const workoutPlan = await tx.workoutPlan.create({
         data: {
+          id: crypto.randomUUID(),
           userID: dto.userId,
           name: dto.name,
           isActive: true,
@@ -83,7 +84,7 @@ export class CreateWorkoutPlan {
               weekDay: workoutDay.weekDay,
               isRest: workoutDay.isRest,
               estimatedDurationInSeconds: workoutDay.estimatedDurationInSeconds,
-              coverImageUrl: workoutDay.coverImageUrl,
+              coverImageUrl: workoutDay.coverImageUrl ?? undefined,
               exercises: {
                 create: workoutDay.exercises.map((exercise) => ({
                   order: exercise.order,
@@ -113,7 +114,13 @@ export class CreateWorkoutPlan {
         throw new NotFoundError("Workout plan not found");
       }
 
-      return result;
+      return {
+        ...result,
+        workoutDays: result.workoutDays.map((day) => ({
+          ...day,
+          coverImageUrl: day.coverImageUrl ?? undefined,
+        })),
+      };
     });
   }
 }

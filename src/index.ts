@@ -3,7 +3,6 @@ import "dotenv/config";
 import fastifyCors from "@fastify/cors";
 import fastifySwagger from "@fastify/swagger";
 import fastifyApiReference from "@scalar/fastify-api-reference";
-import { fromNodeHeaders } from "better-auth/node";
 import Fastify from "fastify";
 import {
   jsonSchemaTransform,
@@ -11,14 +10,9 @@ import {
   validatorCompiler,
   ZodTypeProvider,
 } from "fastify-type-provider-zod";
-import z from "zod";
 
-import { NotFoundError } from "./errors/index.js";
-import { WeekDay } from "./generated/prisma/enums.js";
 import { auth } from "./lib/auth.js";
 import { workoutPlanRoutes } from "./routes/workoutPlan.js";
-import { ErrorSchema, WorkoutPlanSchema } from "./schemas/index.js";
-import { CreateWorkoutPlan } from "./useCases/CreateWorkoutPlan.js";
 const app = Fastify({
   logger: true,
 });
@@ -80,22 +74,22 @@ await app.register(workoutPlanRoutes, {
   prefix: "/workout-plans",
 });
 
-app.withTypeProvider<ZodTypeProvider>().route({
-  method: "GET",
-  url: "/",
-  schema: {
-    description: "Rota de teste",
-    tags: ["Test"],
-    response: {
-      200: z.object({
-        message: z.string(),
-      }),
-    },
-  },
-  handler: async function handler(request, reply) {
-    return { message: "Hello World" };
-  },
-});
+// app.withTypeProvider<ZodTypeProvider>().route({
+//   method: "GET",
+//   url: "/",
+//   schema: {
+//     description: "Rota de teste",
+//     tags: ["Test"],
+//     response: {
+//       200: z.object({
+//         message: z.string(),
+//       }),
+//     },
+//   },
+//   handler: async function handler(request, reply) {
+//     return { message: "Hello World" };
+//   },
+// });
 
 app.route({
   method: ["GET", "POST"],
