@@ -74,7 +74,6 @@ export class CreateWorkoutPlan {
 
       const workoutPlan = await tx.workoutPlan.create({
         data: {
-          id: crypto.randomUUID(),
           userID: dto.userId,
           name: dto.name,
           isActive: true,
