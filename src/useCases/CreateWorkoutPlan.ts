@@ -1,6 +1,5 @@
 import { NotFoundError } from "../errors/index.js";
 import { WeekDay } from "../generated/prisma/enums.js";
-import { WorkoutPlanScalarFieldEnum } from "../generated/prisma/internal/prismaNamespace.js";
 import { prisma } from "../lib/db.js";
 
 interface Dto {
