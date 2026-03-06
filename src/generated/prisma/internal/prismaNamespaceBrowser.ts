@@ -55,6 +55,7 @@ export const ModelName = {
   WorkoutPlan: 'WorkoutPlan',
   WorkoutDay: 'WorkoutDay',
   WorkoutExercise: 'WorkoutExercise',
+  WorkoutSession: 'WorkoutSession',
   Session: 'Session',
   Account: 'Account',
   Verification: 'Verification'
@@ -107,6 +108,7 @@ export const WorkoutDayScalarFieldEnum = {
   workoutPlanID: 'workoutPlanID',
   isRest: 'isRest',
   estimatedDurationInSeconds: 'estimatedDurationInSeconds',
+  coverImageUrl: 'coverImageUrl',
   weekDay: 'weekDay',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -128,6 +130,18 @@ export const WorkoutExerciseScalarFieldEnum = {
 } as const
 
 export type WorkoutExerciseScalarFieldEnum = (typeof WorkoutExerciseScalarFieldEnum)[keyof typeof WorkoutExerciseScalarFieldEnum]
+
+
+export const WorkoutSessionScalarFieldEnum = {
+  id: 'id',
+  workoutDayID: 'workoutDayID',
+  startedAt: 'startedAt',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WorkoutSessionScalarFieldEnum = (typeof WorkoutSessionScalarFieldEnum)[keyof typeof WorkoutSessionScalarFieldEnum]
 
 
 export const SessionScalarFieldEnum = {

@@ -2,7 +2,7 @@ import { NotFoundError } from "../errors/index.js";
 import { WeekDay } from "../generated/prisma/enums.js";
 import { prisma } from "../lib/db.js";
 
-interface Dto {
+interface InputDto {
   userId: string;
   name: string;
   workoutDays: Array<{
@@ -10,6 +10,7 @@ interface Dto {
     weekDay: WeekDay;
     isRest: boolean;
     estimatedDurationInSeconds: number;
+    coverImageUrl?: string;
     exercises: Array<{
       order: number;
       name: string;
@@ -20,8 +21,39 @@ interface Dto {
   }>;
 }
 
+export interface OutputDto {
+  id: string;
+  name: string;
+  userID: string;
+  isActive: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+  workoutDays: Array<{
+    id: string;
+    name: string;
+    workoutPlanID: string;
+    isRest: boolean;
+    estimatedDurationInSeconds: number;
+    coverImageUrl?: string;
+    weekDay: WeekDay;
+    createdAt: Date;
+    updatedAt: Date;
+    exercises: Array<{
+      id: string;
+      name: string;
+      order: number;
+      sets: number;
+      reps: number;
+      restTimeInSeconds: number;
+      workoutDayID: string;
+      createdAt: Date;
+      updatedAt: Date;
+    }>;
+  }>;
+}
+
 export class CreateWorkoutPlan {
-  async execute(dto: Dto) {
+  async execute(dto: InputDto): Promise<OutputDto> {
     const existingWorkoutPlan = await prisma.workoutPlan.findFirst({
       where: {
         isActive: true,
@@ -51,6 +83,7 @@ export class CreateWorkoutPlan {
               weekDay: workoutDay.weekDay,
               isRest: workoutDay.isRest,
               estimatedDurationInSeconds: workoutDay.estimatedDurationInSeconds,
+              coverImageUrl: workoutDay.coverImageUrl,
               exercises: {
                 create: workoutDay.exercises.map((exercise) => ({
                   order: exercise.order,

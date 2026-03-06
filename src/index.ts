@@ -16,9 +16,9 @@ import z from "zod";
 import { NotFoundError } from "./errors/index.js";
 import { WeekDay } from "./generated/prisma/enums.js";
 import { auth } from "./lib/auth.js";
+import { workoutPlanRoutes } from "./routes/workoutPlan.js";
 import { ErrorSchema, WorkoutPlanSchema } from "./schemas/index.js";
 import { CreateWorkoutPlan } from "./useCases/CreateWorkoutPlan.js";
-import { workoutPlanRoutes } from "./routes/workoutPlan.js";
 const app = Fastify({
   logger: true,
 });

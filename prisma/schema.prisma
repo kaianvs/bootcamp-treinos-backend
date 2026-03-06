@@ -56,6 +56,7 @@ model WorkoutDay {
   workoutPlan                WorkoutPlan       @relation(fields: [workoutPlanID], references: [id], onDelete: Cascade)
   isRest                     Boolean           @default(false)
   estimatedDurationInSeconds Int
+  coverImageUrl              String?
   weekDay                    WeekDay
   exercises                  WorkoutExercise[]
   createdAt                  DateTime          @default(now())
