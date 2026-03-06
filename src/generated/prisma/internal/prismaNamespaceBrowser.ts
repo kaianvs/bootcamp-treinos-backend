@@ -106,6 +106,7 @@ export const WorkoutDayScalarFieldEnum = {
   name: 'name',
   workoutPlanID: 'workoutPlanID',
   isRest: 'isRest',
+  estimatedDurationInSeconds: 'estimatedDurationInSeconds',
   weekDay: 'weekDay',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

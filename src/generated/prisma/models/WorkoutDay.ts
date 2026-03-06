@@ -20,8 +20,18 @@ export type WorkoutDayModel = runtime.Types.Result.DefaultSelection<Prisma.$Work
 
 export type AggregateWorkoutDay = {
   _count: WorkoutDayCountAggregateOutputType | null
+  _avg: WorkoutDayAvgAggregateOutputType | null
+  _sum: WorkoutDaySumAggregateOutputType | null
   _min: WorkoutDayMinAggregateOutputType | null
   _max: WorkoutDayMaxAggregateOutputType | null
+}
+
+export type WorkoutDayAvgAggregateOutputType = {
+  estimatedDurationInSeconds: number | null
+}
+
+export type WorkoutDaySumAggregateOutputType = {
+  estimatedDurationInSeconds: number | null
 }
 
 export type WorkoutDayMinAggregateOutputType = {
@@ -29,6 +39,7 @@ export type WorkoutDayMinAggregateOutputType = {
   name: string | null
   workoutPlanID: string | null
   isRest: boolean | null
+  estimatedDurationInSeconds: number | null
   weekDay: $Enums.WeekDay | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -39,6 +50,7 @@ export type WorkoutDayMaxAggregateOutputType = {
   name: string | null
   workoutPlanID: string | null
   isRest: boolean | null
+  estimatedDurationInSeconds: number | null
   weekDay: $Enums.WeekDay | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -49,6 +61,7 @@ export type WorkoutDayCountAggregateOutputType = {
   name: number
   workoutPlanID: number
   isRest: number
+  estimatedDurationInSeconds: number
   weekDay: number
   createdAt: number
   updatedAt: number
@@ -56,11 +69,20 @@ export type WorkoutDayCountAggregateOutputType = {
 }
 
 
+export type WorkoutDayAvgAggregateInputType = {
+  estimatedDurationInSeconds?: true
+}
+
+export type WorkoutDaySumAggregateInputType = {
+  estimatedDurationInSeconds?: true
+}
+
 export type WorkoutDayMinAggregateInputType = {
   id?: true
   name?: true
   workoutPlanID?: true
   isRest?: true
+  estimatedDurationInSeconds?: true
   weekDay?: true
   createdAt?: true
   updatedAt?: true
@@ -71,6 +93,7 @@ export type WorkoutDayMaxAggregateInputType = {
   name?: true
   workoutPlanID?: true
   isRest?: true
+  estimatedDurationInSeconds?: true
   weekDay?: true
   createdAt?: true
   updatedAt?: true
@@ -81,6 +104,7 @@ export type WorkoutDayCountAggregateInputType = {
   name?: true
   workoutPlanID?: true
   isRest?: true
+  estimatedDurationInSeconds?: true
   weekDay?: true
   createdAt?: true
   updatedAt?: true
@@ -125,6 +149,18 @@ export type WorkoutDayAggregateArgs<ExtArgs extends runtime.Types.Extensions.Int
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: WorkoutDayAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: WorkoutDaySumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: WorkoutDayMinAggregateInputType
@@ -155,6 +191,8 @@ export type WorkoutDayGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   _count?: WorkoutDayCountAggregateInputType | true
+  _avg?: WorkoutDayAvgAggregateInputType
+  _sum?: WorkoutDaySumAggregateInputType
   _min?: WorkoutDayMinAggregateInputType
   _max?: WorkoutDayMaxAggregateInputType
 }
@@ -164,10 +202,13 @@ export type WorkoutDayGroupByOutputType = {
   name: string
   workoutPlanID: string
   isRest: boolean
+  estimatedDurationInSeconds: number
   weekDay: $Enums.WeekDay
   createdAt: Date
   updatedAt: Date
   _count: WorkoutDayCountAggregateOutputType | null
+  _avg: WorkoutDayAvgAggregateOutputType | null
+  _sum: WorkoutDaySumAggregateOutputType | null
   _min: WorkoutDayMinAggregateOutputType | null
   _max: WorkoutDayMaxAggregateOutputType | null
 }
@@ -195,6 +236,7 @@ export type WorkoutDayWhereInput = {
   name?: Prisma.StringFilter<"WorkoutDay"> | string
   workoutPlanID?: Prisma.StringFilter<"WorkoutDay"> | string
   isRest?: Prisma.BoolFilter<"WorkoutDay"> | boolean
+  estimatedDurationInSeconds?: Prisma.IntFilter<"WorkoutDay"> | number
   weekDay?: Prisma.EnumWeekDayFilter<"WorkoutDay"> | $Enums.WeekDay
   createdAt?: Prisma.DateTimeFilter<"WorkoutDay"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"WorkoutDay"> | Date | string
@@ -207,6 +249,7 @@ export type WorkoutDayOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   workoutPlanID?: Prisma.SortOrder
   isRest?: Prisma.SortOrder
+  estimatedDurationInSeconds?: Prisma.SortOrder
   weekDay?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -222,6 +265,7 @@ export type WorkoutDayWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"WorkoutDay"> | string
   workoutPlanID?: Prisma.StringFilter<"WorkoutDay"> | string
   isRest?: Prisma.BoolFilter<"WorkoutDay"> | boolean
+  estimatedDurationInSeconds?: Prisma.IntFilter<"WorkoutDay"> | number
   weekDay?: Prisma.EnumWeekDayFilter<"WorkoutDay"> | $Enums.WeekDay
   createdAt?: Prisma.DateTimeFilter<"WorkoutDay"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"WorkoutDay"> | Date | string
@@ -234,12 +278,15 @@ export type WorkoutDayOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   workoutPlanID?: Prisma.SortOrder
   isRest?: Prisma.SortOrder
+  estimatedDurationInSeconds?: Prisma.SortOrder
   weekDay?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.WorkoutDayCountOrderByAggregateInput
+  _avg?: Prisma.WorkoutDayAvgOrderByAggregateInput
   _max?: Prisma.WorkoutDayMaxOrderByAggregateInput
   _min?: Prisma.WorkoutDayMinOrderByAggregateInput
+  _sum?: Prisma.WorkoutDaySumOrderByAggregateInput
 }
 
 export type WorkoutDayScalarWhereWithAggregatesInput = {
@@ -250,6 +297,7 @@ export type WorkoutDayScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"WorkoutDay"> | string
   workoutPlanID?: Prisma.StringWithAggregatesFilter<"WorkoutDay"> | string
   isRest?: Prisma.BoolWithAggregatesFilter<"WorkoutDay"> | boolean
+  estimatedDurationInSeconds?: Prisma.IntWithAggregatesFilter<"WorkoutDay"> | number
   weekDay?: Prisma.EnumWeekDayWithAggregatesFilter<"WorkoutDay"> | $Enums.WeekDay
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"WorkoutDay"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"WorkoutDay"> | Date | string
@@ -259,6 +307,7 @@ export type WorkoutDayCreateInput = {
   id?: string
   name: string
   isRest?: boolean
+  estimatedDurationInSeconds: number
   weekDay: $Enums.WeekDay
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -271,6 +320,7 @@ export type WorkoutDayUncheckedCreateInput = {
   name: string
   workoutPlanID: string
   isRest?: boolean
+  estimatedDurationInSeconds: number
   weekDay: $Enums.WeekDay
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -281,6 +331,7 @@ export type WorkoutDayUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   isRest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  estimatedDurationInSeconds?: Prisma.IntFieldUpdateOperationsInput | number
   weekDay?: Prisma.EnumWeekDayFieldUpdateOperationsInput | $Enums.WeekDay
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -293,6 +344,7 @@ export type WorkoutDayUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   workoutPlanID?: Prisma.StringFieldUpdateOperationsInput | string
   isRest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  estimatedDurationInSeconds?: Prisma.IntFieldUpdateOperationsInput | number
   weekDay?: Prisma.EnumWeekDayFieldUpdateOperationsInput | $Enums.WeekDay
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -304,6 +356,7 @@ export type WorkoutDayCreateManyInput = {
   name: string
   workoutPlanID: string
   isRest?: boolean
+  estimatedDurationInSeconds: number
   weekDay: $Enums.WeekDay
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -313,6 +366,7 @@ export type WorkoutDayUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   isRest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  estimatedDurationInSeconds?: Prisma.IntFieldUpdateOperationsInput | number
   weekDay?: Prisma.EnumWeekDayFieldUpdateOperationsInput | $Enums.WeekDay
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -323,6 +377,7 @@ export type WorkoutDayUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   workoutPlanID?: Prisma.StringFieldUpdateOperationsInput | string
   isRest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  estimatedDurationInSeconds?: Prisma.IntFieldUpdateOperationsInput | number
   weekDay?: Prisma.EnumWeekDayFieldUpdateOperationsInput | $Enums.WeekDay
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -343,9 +398,14 @@ export type WorkoutDayCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   workoutPlanID?: Prisma.SortOrder
   isRest?: Prisma.SortOrder
+  estimatedDurationInSeconds?: Prisma.SortOrder
   weekDay?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type WorkoutDayAvgOrderByAggregateInput = {
+  estimatedDurationInSeconds?: Prisma.SortOrder
 }
 
 export type WorkoutDayMaxOrderByAggregateInput = {
@@ -353,6 +413,7 @@ export type WorkoutDayMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   workoutPlanID?: Prisma.SortOrder
   isRest?: Prisma.SortOrder
+  estimatedDurationInSeconds?: Prisma.SortOrder
   weekDay?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -363,9 +424,14 @@ export type WorkoutDayMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   workoutPlanID?: Prisma.SortOrder
   isRest?: Prisma.SortOrder
+  estimatedDurationInSeconds?: Prisma.SortOrder
   weekDay?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type WorkoutDaySumOrderByAggregateInput = {
+  estimatedDurationInSeconds?: Prisma.SortOrder
 }
 
 export type WorkoutDayScalarRelationFilter = {
@@ -415,6 +481,14 @@ export type WorkoutDayUncheckedUpdateManyWithoutWorkoutPlanNestedInput = {
   deleteMany?: Prisma.WorkoutDayScalarWhereInput | Prisma.WorkoutDayScalarWhereInput[]
 }
 
+export type IntFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
 export type EnumWeekDayFieldUpdateOperationsInput = {
   set?: $Enums.WeekDay
 }
@@ -437,6 +511,7 @@ export type WorkoutDayCreateWithoutWorkoutPlanInput = {
   id?: string
   name: string
   isRest?: boolean
+  estimatedDurationInSeconds: number
   weekDay: $Enums.WeekDay
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -447,6 +522,7 @@ export type WorkoutDayUncheckedCreateWithoutWorkoutPlanInput = {
   id?: string
   name: string
   isRest?: boolean
+  estimatedDurationInSeconds: number
   weekDay: $Enums.WeekDay
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -487,6 +563,7 @@ export type WorkoutDayScalarWhereInput = {
   name?: Prisma.StringFilter<"WorkoutDay"> | string
   workoutPlanID?: Prisma.StringFilter<"WorkoutDay"> | string
   isRest?: Prisma.BoolFilter<"WorkoutDay"> | boolean
+  estimatedDurationInSeconds?: Prisma.IntFilter<"WorkoutDay"> | number
   weekDay?: Prisma.EnumWeekDayFilter<"WorkoutDay"> | $Enums.WeekDay
   createdAt?: Prisma.DateTimeFilter<"WorkoutDay"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"WorkoutDay"> | Date | string
@@ -496,6 +573,7 @@ export type WorkoutDayCreateWithoutExercisesInput = {
   id?: string
   name: string
   isRest?: boolean
+  estimatedDurationInSeconds: number
   weekDay: $Enums.WeekDay
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -507,6 +585,7 @@ export type WorkoutDayUncheckedCreateWithoutExercisesInput = {
   name: string
   workoutPlanID: string
   isRest?: boolean
+  estimatedDurationInSeconds: number
   weekDay: $Enums.WeekDay
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -532,6 +611,7 @@ export type WorkoutDayUpdateWithoutExercisesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   isRest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  estimatedDurationInSeconds?: Prisma.IntFieldUpdateOperationsInput | number
   weekDay?: Prisma.EnumWeekDayFieldUpdateOperationsInput | $Enums.WeekDay
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -543,6 +623,7 @@ export type WorkoutDayUncheckedUpdateWithoutExercisesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   workoutPlanID?: Prisma.StringFieldUpdateOperationsInput | string
   isRest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  estimatedDurationInSeconds?: Prisma.IntFieldUpdateOperationsInput | number
   weekDay?: Prisma.EnumWeekDayFieldUpdateOperationsInput | $Enums.WeekDay
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -552,6 +633,7 @@ export type WorkoutDayCreateManyWorkoutPlanInput = {
   id?: string
   name: string
   isRest?: boolean
+  estimatedDurationInSeconds: number
   weekDay: $Enums.WeekDay
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -561,6 +643,7 @@ export type WorkoutDayUpdateWithoutWorkoutPlanInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   isRest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  estimatedDurationInSeconds?: Prisma.IntFieldUpdateOperationsInput | number
   weekDay?: Prisma.EnumWeekDayFieldUpdateOperationsInput | $Enums.WeekDay
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -571,6 +654,7 @@ export type WorkoutDayUncheckedUpdateWithoutWorkoutPlanInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   isRest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  estimatedDurationInSeconds?: Prisma.IntFieldUpdateOperationsInput | number
   weekDay?: Prisma.EnumWeekDayFieldUpdateOperationsInput | $Enums.WeekDay
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -581,6 +665,7 @@ export type WorkoutDayUncheckedUpdateManyWithoutWorkoutPlanInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   isRest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  estimatedDurationInSeconds?: Prisma.IntFieldUpdateOperationsInput | number
   weekDay?: Prisma.EnumWeekDayFieldUpdateOperationsInput | $Enums.WeekDay
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -622,6 +707,7 @@ export type WorkoutDaySelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   name?: boolean
   workoutPlanID?: boolean
   isRest?: boolean
+  estimatedDurationInSeconds?: boolean
   weekDay?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -635,6 +721,7 @@ export type WorkoutDaySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   name?: boolean
   workoutPlanID?: boolean
   isRest?: boolean
+  estimatedDurationInSeconds?: boolean
   weekDay?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -646,6 +733,7 @@ export type WorkoutDaySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   name?: boolean
   workoutPlanID?: boolean
   isRest?: boolean
+  estimatedDurationInSeconds?: boolean
   weekDay?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -657,12 +745,13 @@ export type WorkoutDaySelectScalar = {
   name?: boolean
   workoutPlanID?: boolean
   isRest?: boolean
+  estimatedDurationInSeconds?: boolean
   weekDay?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type WorkoutDayOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "workoutPlanID" | "isRest" | "weekDay" | "createdAt" | "updatedAt", ExtArgs["result"]["workoutDay"]>
+export type WorkoutDayOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "workoutPlanID" | "isRest" | "estimatedDurationInSeconds" | "weekDay" | "createdAt" | "updatedAt", ExtArgs["result"]["workoutDay"]>
 export type WorkoutDayInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   workoutPlan?: boolean | Prisma.WorkoutPlanDefaultArgs<ExtArgs>
   exercises?: boolean | Prisma.WorkoutDay$exercisesArgs<ExtArgs>
@@ -686,6 +775,7 @@ export type $WorkoutDayPayload<ExtArgs extends runtime.Types.Extensions.Internal
     name: string
     workoutPlanID: string
     isRest: boolean
+    estimatedDurationInSeconds: number
     weekDay: $Enums.WeekDay
     createdAt: Date
     updatedAt: Date
@@ -1118,6 +1208,7 @@ export interface WorkoutDayFieldRefs {
   readonly name: Prisma.FieldRef<"WorkoutDay", 'String'>
   readonly workoutPlanID: Prisma.FieldRef<"WorkoutDay", 'String'>
   readonly isRest: Prisma.FieldRef<"WorkoutDay", 'Boolean'>
+  readonly estimatedDurationInSeconds: Prisma.FieldRef<"WorkoutDay", 'Int'>
   readonly weekDay: Prisma.FieldRef<"WorkoutDay", 'WeekDay'>
   readonly createdAt: Prisma.FieldRef<"WorkoutDay", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"WorkoutDay", 'DateTime'>

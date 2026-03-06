@@ -14,7 +14,7 @@ datasource db {
 }
 
 model User {
-  id            String        @id 
+  id            String        @id
   workoutPlans  WorkoutPlan[]
   email         String        @unique
   name          String
@@ -50,15 +50,16 @@ enum WeekDay {
 }
 
 model WorkoutDay {
-  id            String            @id @default(uuid())
-  name          String
-  workoutPlanID String
-  workoutPlan   WorkoutPlan       @relation(fields: [workoutPlanID], references: [id])
-  isRest        Boolean           @default(false)
-  weekDay       WeekDay
-  exercises     WorkoutExercise[]
-  createdAt     DateTime          @default(now())
-  updatedAt     DateTime          @updatedAt
+  id                         String            @id @default(uuid())
+  name                       String
+  workoutPlanID              String
+  workoutPlan                WorkoutPlan       @relation(fields: [workoutPlanID], references: [id])
+  isRest                     Boolean           @default(false)
+  estimatedDurationInSeconds Int
+  weekDay                    WeekDay
+  exercises                  WorkoutExercise[]
+  createdAt                  DateTime          @default(now())
+  updatedAt                  DateTime          @updatedAt
 }
 
 model WorkoutExercise {
