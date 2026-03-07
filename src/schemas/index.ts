@@ -167,3 +167,17 @@ export const UpsertUserTrainDataSchema = z.object({
   age: z.number().int().nonnegative(),
   bodyFatPercentage: z.number().nonnegative().max(1),
 });
+
+export const AISchema = z.object({
+  messages: z.array(
+    z.object({
+      id: z.string(),
+      role: z.enum(["system", "user", "assistant", "data", "tool"]),
+      content: z.string(),
+      createdAt: z.string().datetime().optional(),
+      data: z.any().optional(),
+      annotations: z.array(z.any()).optional(),
+      toolInvocations: z.array(z.any()).optional(),
+    }),
+  ),
+});
