@@ -151,3 +151,19 @@ export const WorkoutPlanListSchema = z.array(
     ),
   }),
 );
+
+export const UserTrainDataSchema = z.object({
+  userId: z.string(),
+  userName: z.string(),
+  weightInGrams: z.number().int().nonnegative(),
+  heightInCentimeters: z.number().int().nonnegative(),
+  age: z.number().int().nonnegative(),
+  bodyFatPercentage: z.number().nonnegative().max(1),
+});
+
+export const UpsertUserTrainDataSchema = z.object({
+  weightInGrams: z.number().int().nonnegative(),
+  heightInCentimeters: z.number().int().nonnegative(),
+  age: z.number().int().nonnegative(),
+  bodyFatPercentage: z.number().nonnegative().max(1),
+});

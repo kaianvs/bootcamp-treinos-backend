@@ -20,8 +20,24 @@ export type UserModel = runtime.Types.Result.DefaultSelection<Prisma.$UserPayloa
 
 export type AggregateUser = {
   _count: UserCountAggregateOutputType | null
+  _avg: UserAvgAggregateOutputType | null
+  _sum: UserSumAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
+}
+
+export type UserAvgAggregateOutputType = {
+  weightInGrams: number | null
+  heightInCentimeters: number | null
+  age: number | null
+  bodyFatPercentage: number | null
+}
+
+export type UserSumAggregateOutputType = {
+  weightInGrams: number | null
+  heightInCentimeters: number | null
+  age: number | null
+  bodyFatPercentage: number | null
 }
 
 export type UserMinAggregateOutputType = {
@@ -32,6 +48,10 @@ export type UserMinAggregateOutputType = {
   image: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  weightInGrams: number | null
+  heightInCentimeters: number | null
+  age: number | null
+  bodyFatPercentage: number | null
 }
 
 export type UserMaxAggregateOutputType = {
@@ -42,6 +62,10 @@ export type UserMaxAggregateOutputType = {
   image: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  weightInGrams: number | null
+  heightInCentimeters: number | null
+  age: number | null
+  bodyFatPercentage: number | null
 }
 
 export type UserCountAggregateOutputType = {
@@ -52,9 +76,27 @@ export type UserCountAggregateOutputType = {
   image: number
   createdAt: number
   updatedAt: number
+  weightInGrams: number
+  heightInCentimeters: number
+  age: number
+  bodyFatPercentage: number
   _all: number
 }
 
+
+export type UserAvgAggregateInputType = {
+  weightInGrams?: true
+  heightInCentimeters?: true
+  age?: true
+  bodyFatPercentage?: true
+}
+
+export type UserSumAggregateInputType = {
+  weightInGrams?: true
+  heightInCentimeters?: true
+  age?: true
+  bodyFatPercentage?: true
+}
 
 export type UserMinAggregateInputType = {
   id?: true
@@ -64,6 +106,10 @@ export type UserMinAggregateInputType = {
   image?: true
   createdAt?: true
   updatedAt?: true
+  weightInGrams?: true
+  heightInCentimeters?: true
+  age?: true
+  bodyFatPercentage?: true
 }
 
 export type UserMaxAggregateInputType = {
@@ -74,6 +120,10 @@ export type UserMaxAggregateInputType = {
   image?: true
   createdAt?: true
   updatedAt?: true
+  weightInGrams?: true
+  heightInCentimeters?: true
+  age?: true
+  bodyFatPercentage?: true
 }
 
 export type UserCountAggregateInputType = {
@@ -84,6 +134,10 @@ export type UserCountAggregateInputType = {
   image?: true
   createdAt?: true
   updatedAt?: true
+  weightInGrams?: true
+  heightInCentimeters?: true
+  age?: true
+  bodyFatPercentage?: true
   _all?: true
 }
 
@@ -125,6 +179,18 @@ export type UserAggregateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: UserAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: UserSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: UserMinAggregateInputType
@@ -155,6 +221,8 @@ export type UserGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   take?: number
   skip?: number
   _count?: UserCountAggregateInputType | true
+  _avg?: UserAvgAggregateInputType
+  _sum?: UserSumAggregateInputType
   _min?: UserMinAggregateInputType
   _max?: UserMaxAggregateInputType
 }
@@ -167,7 +235,13 @@ export type UserGroupByOutputType = {
   image: string | null
   createdAt: Date
   updatedAt: Date
+  weightInGrams: number | null
+  heightInCentimeters: number | null
+  age: number | null
+  bodyFatPercentage: number | null
   _count: UserCountAggregateOutputType | null
+  _avg: UserAvgAggregateOutputType | null
+  _sum: UserSumAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
 }
@@ -198,6 +272,10 @@ export type UserWhereInput = {
   image?: Prisma.StringNullableFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  weightInGrams?: Prisma.IntNullableFilter<"User"> | number | null
+  heightInCentimeters?: Prisma.IntNullableFilter<"User"> | number | null
+  age?: Prisma.IntNullableFilter<"User"> | number | null
+  bodyFatPercentage?: Prisma.IntNullableFilter<"User"> | number | null
   workoutPlans?: Prisma.WorkoutPlanListRelationFilter
   sessions?: Prisma.SessionListRelationFilter
   accounts?: Prisma.AccountListRelationFilter
@@ -211,6 +289,10 @@ export type UserOrderByWithRelationInput = {
   image?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  weightInGrams?: Prisma.SortOrderInput | Prisma.SortOrder
+  heightInCentimeters?: Prisma.SortOrderInput | Prisma.SortOrder
+  age?: Prisma.SortOrderInput | Prisma.SortOrder
+  bodyFatPercentage?: Prisma.SortOrderInput | Prisma.SortOrder
   workoutPlans?: Prisma.WorkoutPlanOrderByRelationAggregateInput
   sessions?: Prisma.SessionOrderByRelationAggregateInput
   accounts?: Prisma.AccountOrderByRelationAggregateInput
@@ -227,6 +309,10 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   image?: Prisma.StringNullableFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  weightInGrams?: Prisma.IntNullableFilter<"User"> | number | null
+  heightInCentimeters?: Prisma.IntNullableFilter<"User"> | number | null
+  age?: Prisma.IntNullableFilter<"User"> | number | null
+  bodyFatPercentage?: Prisma.IntNullableFilter<"User"> | number | null
   workoutPlans?: Prisma.WorkoutPlanListRelationFilter
   sessions?: Prisma.SessionListRelationFilter
   accounts?: Prisma.AccountListRelationFilter
@@ -240,9 +326,15 @@ export type UserOrderByWithAggregationInput = {
   image?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  weightInGrams?: Prisma.SortOrderInput | Prisma.SortOrder
+  heightInCentimeters?: Prisma.SortOrderInput | Prisma.SortOrder
+  age?: Prisma.SortOrderInput | Prisma.SortOrder
+  bodyFatPercentage?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
+  _avg?: Prisma.UserAvgOrderByAggregateInput
   _max?: Prisma.UserMaxOrderByAggregateInput
   _min?: Prisma.UserMinOrderByAggregateInput
+  _sum?: Prisma.UserSumOrderByAggregateInput
 }
 
 export type UserScalarWhereWithAggregatesInput = {
@@ -256,6 +348,10 @@ export type UserScalarWhereWithAggregatesInput = {
   image?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
+  weightInGrams?: Prisma.IntNullableWithAggregatesFilter<"User"> | number | null
+  heightInCentimeters?: Prisma.IntNullableWithAggregatesFilter<"User"> | number | null
+  age?: Prisma.IntNullableWithAggregatesFilter<"User"> | number | null
+  bodyFatPercentage?: Prisma.IntNullableWithAggregatesFilter<"User"> | number | null
 }
 
 export type UserCreateInput = {
@@ -266,6 +362,10 @@ export type UserCreateInput = {
   image?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightInGrams?: number | null
+  heightInCentimeters?: number | null
+  age?: number | null
+  bodyFatPercentage?: number | null
   workoutPlans?: Prisma.WorkoutPlanCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
@@ -279,6 +379,10 @@ export type UserUncheckedCreateInput = {
   image?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightInGrams?: number | null
+  heightInCentimeters?: number | null
+  age?: number | null
+  bodyFatPercentage?: number | null
   workoutPlans?: Prisma.WorkoutPlanUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -292,6 +396,10 @@ export type UserUpdateInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightInGrams?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  heightInCentimeters?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  age?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bodyFatPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   workoutPlans?: Prisma.WorkoutPlanUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
@@ -305,6 +413,10 @@ export type UserUncheckedUpdateInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightInGrams?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  heightInCentimeters?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  age?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bodyFatPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   workoutPlans?: Prisma.WorkoutPlanUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -318,6 +430,10 @@ export type UserCreateManyInput = {
   image?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightInGrams?: number | null
+  heightInCentimeters?: number | null
+  age?: number | null
+  bodyFatPercentage?: number | null
 }
 
 export type UserUpdateManyMutationInput = {
@@ -328,6 +444,10 @@ export type UserUpdateManyMutationInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightInGrams?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  heightInCentimeters?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  age?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bodyFatPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type UserUncheckedUpdateManyInput = {
@@ -338,6 +458,10 @@ export type UserUncheckedUpdateManyInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightInGrams?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  heightInCentimeters?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  age?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bodyFatPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type UserCountOrderByAggregateInput = {
@@ -348,6 +472,17 @@ export type UserCountOrderByAggregateInput = {
   image?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  weightInGrams?: Prisma.SortOrder
+  heightInCentimeters?: Prisma.SortOrder
+  age?: Prisma.SortOrder
+  bodyFatPercentage?: Prisma.SortOrder
+}
+
+export type UserAvgOrderByAggregateInput = {
+  weightInGrams?: Prisma.SortOrder
+  heightInCentimeters?: Prisma.SortOrder
+  age?: Prisma.SortOrder
+  bodyFatPercentage?: Prisma.SortOrder
 }
 
 export type UserMaxOrderByAggregateInput = {
@@ -358,6 +493,10 @@ export type UserMaxOrderByAggregateInput = {
   image?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  weightInGrams?: Prisma.SortOrder
+  heightInCentimeters?: Prisma.SortOrder
+  age?: Prisma.SortOrder
+  bodyFatPercentage?: Prisma.SortOrder
 }
 
 export type UserMinOrderByAggregateInput = {
@@ -368,6 +507,17 @@ export type UserMinOrderByAggregateInput = {
   image?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  weightInGrams?: Prisma.SortOrder
+  heightInCentimeters?: Prisma.SortOrder
+  age?: Prisma.SortOrder
+  bodyFatPercentage?: Prisma.SortOrder
+}
+
+export type UserSumOrderByAggregateInput = {
+  weightInGrams?: Prisma.SortOrder
+  heightInCentimeters?: Prisma.SortOrder
+  age?: Prisma.SortOrder
+  bodyFatPercentage?: Prisma.SortOrder
 }
 
 export type UserScalarRelationFilter = {
@@ -389,6 +539,14 @@ export type NullableStringFieldUpdateOperationsInput = {
 
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
+}
+
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 export type UserCreateNestedOneWithoutWorkoutPlansInput = {
@@ -441,6 +599,10 @@ export type UserCreateWithoutWorkoutPlansInput = {
   image?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightInGrams?: number | null
+  heightInCentimeters?: number | null
+  age?: number | null
+  bodyFatPercentage?: number | null
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
 }
@@ -453,6 +615,10 @@ export type UserUncheckedCreateWithoutWorkoutPlansInput = {
   image?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightInGrams?: number | null
+  heightInCentimeters?: number | null
+  age?: number | null
+  bodyFatPercentage?: number | null
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
 }
@@ -481,6 +647,10 @@ export type UserUpdateWithoutWorkoutPlansInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightInGrams?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  heightInCentimeters?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  age?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bodyFatPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
 }
@@ -493,6 +663,10 @@ export type UserUncheckedUpdateWithoutWorkoutPlansInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightInGrams?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  heightInCentimeters?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  age?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bodyFatPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -505,6 +679,10 @@ export type UserCreateWithoutSessionsInput = {
   image?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightInGrams?: number | null
+  heightInCentimeters?: number | null
+  age?: number | null
+  bodyFatPercentage?: number | null
   workoutPlans?: Prisma.WorkoutPlanCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
 }
@@ -517,6 +695,10 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   image?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightInGrams?: number | null
+  heightInCentimeters?: number | null
+  age?: number | null
+  bodyFatPercentage?: number | null
   workoutPlans?: Prisma.WorkoutPlanUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
 }
@@ -545,6 +727,10 @@ export type UserUpdateWithoutSessionsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightInGrams?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  heightInCentimeters?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  age?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bodyFatPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   workoutPlans?: Prisma.WorkoutPlanUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
 }
@@ -557,6 +743,10 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightInGrams?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  heightInCentimeters?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  age?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bodyFatPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   workoutPlans?: Prisma.WorkoutPlanUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -569,6 +759,10 @@ export type UserCreateWithoutAccountsInput = {
   image?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightInGrams?: number | null
+  heightInCentimeters?: number | null
+  age?: number | null
+  bodyFatPercentage?: number | null
   workoutPlans?: Prisma.WorkoutPlanCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
 }
@@ -581,6 +775,10 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   image?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightInGrams?: number | null
+  heightInCentimeters?: number | null
+  age?: number | null
+  bodyFatPercentage?: number | null
   workoutPlans?: Prisma.WorkoutPlanUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
 }
@@ -609,6 +807,10 @@ export type UserUpdateWithoutAccountsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightInGrams?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  heightInCentimeters?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  age?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bodyFatPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   workoutPlans?: Prisma.WorkoutPlanUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
 }
@@ -621,6 +823,10 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightInGrams?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  heightInCentimeters?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  age?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bodyFatPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   workoutPlans?: Prisma.WorkoutPlanUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -682,6 +888,10 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   image?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  weightInGrams?: boolean
+  heightInCentimeters?: boolean
+  age?: boolean
+  bodyFatPercentage?: boolean
   workoutPlans?: boolean | Prisma.User$workoutPlansArgs<ExtArgs>
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
   accounts?: boolean | Prisma.User$accountsArgs<ExtArgs>
@@ -696,6 +906,10 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   image?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  weightInGrams?: boolean
+  heightInCentimeters?: boolean
+  age?: boolean
+  bodyFatPercentage?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -706,6 +920,10 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   image?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  weightInGrams?: boolean
+  heightInCentimeters?: boolean
+  age?: boolean
+  bodyFatPercentage?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectScalar = {
@@ -716,9 +934,13 @@ export type UserSelectScalar = {
   image?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  weightInGrams?: boolean
+  heightInCentimeters?: boolean
+  age?: boolean
+  bodyFatPercentage?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "name" | "emailVerified" | "image" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "name" | "emailVerified" | "image" | "createdAt" | "updatedAt" | "weightInGrams" | "heightInCentimeters" | "age" | "bodyFatPercentage", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   workoutPlans?: boolean | Prisma.User$workoutPlansArgs<ExtArgs>
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
@@ -743,6 +965,10 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     image: string | null
     createdAt: Date
     updatedAt: Date
+    weightInGrams: number | null
+    heightInCentimeters: number | null
+    age: number | null
+    bodyFatPercentage: number | null
   }, ExtArgs["result"]["user"]>
   composites: {}
 }
@@ -1176,6 +1402,10 @@ export interface UserFieldRefs {
   readonly image: Prisma.FieldRef<"User", 'String'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>
+  readonly weightInGrams: Prisma.FieldRef<"User", 'Int'>
+  readonly heightInCentimeters: Prisma.FieldRef<"User", 'Int'>
+  readonly age: Prisma.FieldRef<"User", 'Int'>
+  readonly bodyFatPercentage: Prisma.FieldRef<"User", 'Int'>
 }
     
 
