@@ -13,6 +13,7 @@ import {
   CompleteWorkoutSessionSchema,
   ErrorSchema,
   WorkoutDayDetailsSchema,
+  WorkoutPlanListSchema,
   WorkoutPlanSchema,
   WorkoutPlanWithDaysSchema,
   WorkoutSessionSchema,
@@ -24,9 +25,60 @@ import {
 } from "../useCases/CreateWorkoutPlan.js";
 import { GetWorkoutDayById } from "../useCases/GetWorkoutDayById.js";
 import { GetWorkoutPlanById } from "../useCases/GetWorkoutPlanById.js";
+import { GetWorkoutPlans } from "../useCases/GetWorkoutPlans.js";
 import { StartWorkoutSession } from "../useCases/StartWorkoutSession.js";
 
 export const workoutPlanRoutes = async (app: FastifyInstance) => {
+  app.withTypeProvider<ZodTypeProvider>().route({
+    method: "GET",
+    url: "/",
+    schema: {
+      tags: ["Workout Plan"],
+      summary: "List workout plans",
+      querystring: z.object({
+        active: z
+          .string()
+          .optional()
+          .transform((val) => {
+            if (val === "true") return true;
+            if (val === "false") return false;
+            return undefined;
+          }),
+      }),
+      response: {
+        200: WorkoutPlanListSchema,
+        400: ErrorSchema,
+        401: ErrorSchema,
+        500: ErrorSchema,
+      },
+    },
+    handler: async function handler(request, reply) {
+      try {
+        const session = await auth.api.getSession({
+          headers: fromNodeHeaders(request.headers),
+        });
+        if (!session) {
+          return reply.status(401).send({
+            error: "Unauthorized",
+            code: "UNAUTHORIZED",
+          });
+        }
+        const getWorkoutPlans = new GetWorkoutPlans();
+        const result = await getWorkoutPlans.execute({
+          userId: session.user.id,
+          active: request.query.active,
+        });
+        return reply.status(200).send(result);
+      } catch (error) {
+        app.log.error(error);
+        return reply.status(500).send({
+          error: "Internal server error",
+          code: "INTERNAL_SERVER_ERROR",
+        });
+      }
+    },
+  });
+
   app.withTypeProvider<ZodTypeProvider>().route({
     method: "POST",
     url: "/",
