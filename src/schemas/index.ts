@@ -33,3 +33,9 @@ export const WorkoutPlanSchema = z.object({
 export const WorkoutSessionSchema = z.object({
   workoutSessionId: z.uuid(),
 });
+
+export const CompleteWorkoutSessionSchema = z.object({
+  id: z.uuid(),
+  completedAt: z.iso.datetime(),
+  startedAt: z.iso.datetime(),
+});
