@@ -13,6 +13,7 @@ import {
 
 import { auth } from "./lib/auth.js";
 import { homeRoutes } from "./routes/home.js";
+import { statsRoutes } from "./routes/stats.js";
 import { workoutPlanRoutes } from "./routes/workoutPlan.js";
 const app = Fastify({
   logger: true,
@@ -73,6 +74,10 @@ app.setSerializerCompiler(serializerCompiler);
 
 await app.register(workoutPlanRoutes, {
   prefix: "/workout-plans",
+});
+
+await app.register(statsRoutes, {
+  prefix: "/stats",
 });
 
 await app.register(homeRoutes, {
