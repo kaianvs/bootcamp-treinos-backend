@@ -40,6 +40,22 @@ export const CompleteWorkoutSessionSchema = z.object({
   startedAt: z.iso.datetime(),
 });
 
+export const WorkoutPlanWithDaysSchema = z.object({
+  id: z.uuid(),
+  name: z.string(),
+  workoutDays: z.array(
+    z.object({
+      id: z.uuid(),
+      weekDay: z.enum(WeekDay),
+      name: z.string(),
+      isRest: z.boolean(),
+      coverImageUrl: z.string().optional(),
+      estimatedDurationInSeconds: z.number(),
+      exercisesCount: z.number(),
+    }),
+  ),
+});
+
 export const HomeDataSchema = z.object({
   activeWorkoutPlanId: z.uuid(),
   todayWorkoutDay: z
