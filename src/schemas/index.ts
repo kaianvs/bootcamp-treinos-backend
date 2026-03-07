@@ -56,6 +56,34 @@ export const WorkoutPlanWithDaysSchema = z.object({
   ),
 });
 
+export const WorkoutDayDetailsSchema = z.object({
+  id: z.uuid(),
+  name: z.string(),
+  isRest: z.boolean(),
+  coverImageUrl: z.string().optional(),
+  estimatedDurationInSeconds: z.number(),
+  weekDay: z.enum(WeekDay),
+  exercises: z.array(
+    z.object({
+      id: z.uuid(),
+      name: z.string(),
+      order: z.number(),
+      sets: z.number(),
+      reps: z.number(),
+      restTimeInSeconds: z.number(),
+      workoutDayID: z.uuid(),
+    }),
+  ),
+  sessions: z.array(
+    z.object({
+      id: z.uuid(),
+      workoutDayId: z.uuid(),
+      startedAt: z.date().optional(),
+      completedAt: z.date().optional(),
+    }),
+  ),
+});
+
 export const HomeDataSchema = z.object({
   activeWorkoutPlanId: z.uuid(),
   todayWorkoutDay: z

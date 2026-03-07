@@ -12,6 +12,7 @@ import { auth } from "../lib/auth.js";
 import {
   CompleteWorkoutSessionSchema,
   ErrorSchema,
+  WorkoutDayDetailsSchema,
   WorkoutPlanSchema,
   WorkoutPlanWithDaysSchema,
   WorkoutSessionSchema,
@@ -21,6 +22,7 @@ import {
   CreateWorkoutPlan,
   type OutputDto,
 } from "../useCases/CreateWorkoutPlan.js";
+import { GetWorkoutDayById } from "../useCases/GetWorkoutDayById.js";
 import { GetWorkoutPlanById } from "../useCases/GetWorkoutPlanById.js";
 import { StartWorkoutSession } from "../useCases/StartWorkoutSession.js";
 
@@ -232,6 +234,59 @@ export const workoutPlanRoutes = async (app: FastifyInstance) => {
         const result = await getWorkoutPlanById.execute({
           userId: session.user.id,
           workoutPlanId: request.params.id,
+        });
+
+        return reply.status(200).send(result);
+      } catch (error) {
+        app.log.error(error);
+        if (error instanceof NotFoundError) {
+          return reply.status(404).send({
+            error: error.message,
+            code: "NOT_FOUND_ERROR",
+          });
+        }
+        return reply.status(500).send({
+          error: "Internal server error",
+          code: "INTERNAL_SERVER_ERROR",
+        });
+      }
+    },
+  });
+
+  app.withTypeProvider<ZodTypeProvider>().route({
+    method: "GET",
+    url: "/:workoutPlanId/days/:workoutDayId",
+    schema: {
+      tags: ["Workout Plan"],
+      summary: "Get workout day details",
+      params: z.object({
+        workoutPlanId: z.uuid(),
+        workoutDayId: z.uuid(),
+      }),
+      response: {
+        200: WorkoutDayDetailsSchema,
+        401: ErrorSchema,
+        404: ErrorSchema,
+        500: ErrorSchema,
+      },
+    },
+    handler: async function handler(request, reply) {
+      try {
+        const session = await auth.api.getSession({
+          headers: fromNodeHeaders(request.headers),
+        });
+        if (!session) {
+          return reply.status(401).send({
+            error: "Unauthorized",
+            code: "UNAUTHORIZED",
+          });
+        }
+
+        const getWorkoutDayById = new GetWorkoutDayById();
+        const result = await getWorkoutDayById.execute({
+          userId: session.user.id,
+          workoutPlanId: request.params.workoutPlanId,
+          workoutDayId: request.params.workoutDayId,
         });
 
         return reply.status(200).send(result);
